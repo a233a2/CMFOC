@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#04070f">
-  <meta name="description" content="CMFOC 3.1 双轴高精度 FOC 伺服与科研平台。一套硬件，同时驾驭 CMFOC_Prog v1.4 旗舰固件（200 MHz / 225 W 高功率模式 / GPU Studio / Wi-Fi 无线调机）与原生 Simulink XCP V1.7 6 Mbaud 实机双机对拖。">
+  <meta name="theme-color" content="#091529">
+  <meta name="description" content="CMFOC 3.1 双轴高精度 FOC 伺服与科研平台。原生贯通 CMFOC Studio v1.4 旗舰固件（225 W 高功率模式 / 全面调参与三大补偿 / CAN MIT / Wi-Fi）与 Simulink XCP V1.7 6 Mbaud 科研算法验证。">
   <meta property="og:title" content="CMFOC 3.1 · 双轴高精度 FOC 伺服与科研平台">
-  <meta property="og:description" content="GD32F527 200 MHz · 225 W 满血模式 · 6 Mbaud Simulink XCP 双机对拖 · RIGOL 示波器硬件级实证">
+  <meta property="og:description" content="GD32F527 200 MHz · 225 W 满血模式 · CMFOC Studio v1.4 · Simulink XCP 6 Mbaud 科研利器 · 工业伺服双机对拖">
   <meta property="og:image" content="assets/cmfoc31-hero-3d.webp">
   <title>CMFOC 3.1 · 双轴高精度 FOC 伺服与科研平台</title>
   <link rel="icon" href="assets/cmfoc-icon.webp" type="image/webp">
@@ -17,6 +17,15 @@
   <script src="app.js" defer></script>
 </head>
 <body>
+
+  <!-- Living Atmospheric Backdrop (Deep Sapphire + Drifting Orbs + 3-Phase FOC Wave Field) -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+  </div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <canvas id="bg-field" aria-hidden="true"></canvas>
 
   <!-- Sticky Glass Navbar -->
   <header class="navbar" id="top">
@@ -29,14 +38,15 @@
 
       <nav class="nav-links" id="nav-links" aria-label="主导航">
         <a href="#dyno">双机对拖</a>
-        <a href="#simulink">Simulink XCP</a>
-        <a href="#studio">固件与上位机</a>
-        <a href="#proof">示波器实证</a>
+        <a href="#studio">01 Studio 固件</a>
+        <a href="#simulink">02 Simulink XCP</a>
+        <a href="#proof">实测与示波器</a>
         <a href="#hardware">硬件与引脚</a>
       </nav>
 
       <div class="nav-actions">
-        <a class="btn btn-glass btn-sm" href="https://github.com/a233a2/CMFOC_Prog" target="_blank" rel="noopener">GitHub 生态</a>
+        <a class="btn btn-repo-prog btn-sm" href="https://github.com/a233a2/CMFOC_Prog" target="_blank" rel="noopener">Prog 固件库 ↗</a>
+        <a class="btn btn-repo-xcp btn-sm" href="https://github.com/a233a2/CMFOC_XCP_Simulink" target="_blank" rel="noopener">XCP 科研库 ↗</a>
         <a class="btn btn-primary btn-sm" href="#order">咨询与预订</a>
         <button class="nav-toggle" id="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false">☰</button>
       </div>
@@ -45,12 +55,12 @@
 
   <main>
 
-    <!-- Chapter 1: Cinematic Centered Product Hero -->
+    <!-- Hero: Centered 3D Product Centerpiece -->
     <section class="hero">
       <div class="container">
         <div class="hero-eyebrow">
           <span class="dot-live" aria-hidden="true"></span>
-          <span>CMFOC 3.1 六层沉金板 · CMFOC_Prog v1.4 &amp; Simulink XCP V1.7 全面就绪</span>
+          <span>三代硬核迭代 · CMFOC 3.1 六层沉金板 · 双生态开源就绪</span>
         </div>
 
         <h1 class="hero-title">
@@ -59,13 +69,13 @@
         </h1>
 
         <p class="hero-sub">
-          一块掌心大小的工业级双路驱动板，原生贯通 <strong>CMFOC Studio v1.4</strong>、<strong>Simulink XCP 6 Mbaud</strong> 与 <strong>Kinco 200 W 双机主动对拖</strong>。
+          一块掌心大小的工业级双路驱动板，原生贯通 <strong>CMFOC Studio v1.4</strong>、<strong>Simulink XCP 6 Mbaud</strong> 与<strong>伺服电机双机主动对拖支持</strong>。
         </p>
 
         <div class="hero-ctas">
           <a class="btn btn-primary" href="#order">咨询与预订套件</a>
-          <a class="btn btn-glass" href="#simulink">探索 Simulink XCP</a>
-          <a class="btn btn-glass" href="#studio">查看 v1.4 旗舰固件</a>
+          <a class="btn btn-glass" href="#studio">01 探索 CMFOC Studio</a>
+          <a class="btn btn-glass" href="#simulink">02 探索 Simulink XCP</a>
         </div>
 
         <div class="hero-product-wrap">
@@ -84,7 +94,7 @@
 
         <div class="hero-float-tags">
           <span class="pill-tag"><b>6 层沉金 PCB</b> · 95 × 60 mm</span>
-          <span class="pill-tag"><b>双 32-bit ABZ</b> + SPI + I2C + CAN FD</span>
+          <span class="pill-tag"><b>双 32-bit ABZ</b> 伺服电机支持 + SPI / I2C / CAN</span>
           <span class="pill-tag"><b>6.47 A OCP / 30 V OVP</b> 纯硬件快断</span>
           <span class="pill-tag"><b>28.5 V</b> 主动再生制动泄能</span>
         </div>
@@ -100,7 +110,7 @@
           </div>
           <div class="stat-item">
             <div class="stat-num">6<span>Mbaud</span></div>
-            <div class="stat-label">Simulink XCP · 26 路 1 kHz 实时上传</div>
+            <div class="stat-label">Simulink XCP · 26 路 1 kHz 算法验证</div>
           </div>
           <div class="stat-item">
             <div class="stat-num em">10–30<span>kHz</span></div>
@@ -110,13 +120,13 @@
       </div>
     </section>
 
-    <!-- Chapter 2: Kinco Dual-Servo Back-to-Back Dynamometer Spotlight -->
+    <!-- Dual-Servo Back-to-Back Dynamometer Spotlight -->
     <section class="section section-line" id="dyno">
       <div class="container">
         <div class="section-header reveal">
-          <p class="kicker em">DUAL-AXIS BACK-TO-BACK DYNO</p>
+          <p class="kicker em">DUAL-AXIS SERVO DYNO SUPPORT</p>
           <h2 class="heading">一块板，直接搭起双伺服主动对拖台。</h2>
-          <p class="lead">告别两套驱动器与昂贵测功机——M1 稳速驱动、M2 主动反向制动，能量经母线回流与外接制动电阻闭环吸收。</p>
+          <p class="lead">原生支持工业 ABZ 伺服电机直连——M1 稳速驱动、M2 主动反向加载，母线能量回流与制动电阻闭环吸收。</p>
         </div>
 
         <div class="dyno-card reveal">
@@ -127,11 +137,11 @@
               height="1350"
               loading="lazy"
               data-lightbox-src="assets/kinco-dyno-real.webp"
-              data-lightbox-title="CMFOC 3.1 直连双路 Kinco 200W 伺服对拖实验台实拍（24V 供电 · 双 ABZ 转接板 · 100W 3.3Ω 制动电阻）"
-              alt="CMFOC 3.1 连接双台 Kinco 200W 工业伺服电机组成双路对拖实验台，配双 DE-15 ABZ 差分转接板、100W 3.3Ω 铝壳制动电阻及示波器">
+              data-lightbox-title="CMFOC 3.1 直连双路工业伺服电机主动对拖实验台实拍（24V 供电 · 双 ABZ 转接板 · 100W 3.3Ω 制动电阻）"
+              alt="CMFOC 3.1 连接双台 200W 工业伺服电机组成双路主动对拖实验台，配双 DE-15 ABZ 差分转接板、100W 3.3Ω 铝壳制动电阻及示波器">
             <div class="dyno-caption-overlay">
               <div>
-                <h3>CMFOC 3.1 × 双台 Kinco 200 W 伺服对拖实拍</h3>
+                <h3>CMFOC 3.1 × 双路 200 W 工业伺服对拖实验台</h3>
                 <p>24 V 直流源 · 双路 DE-15 ABZ 差分转接板 · 100 W 3.3 Ω 铝壳制动电阻 · 示波器同步联测</p>
               </div>
               <span class="btn btn-glass btn-sm" style="pointer-events:none;">⤢ 点击大图检视接线</span>
@@ -149,7 +159,7 @@
             </div>
             <div class="dyno-pillar">
               <strong>DE-15 ABZ 转接</strong>
-              <span>10,000 CPR 差分信号直连双路</span>
+              <span>10,000 CPR 差分伺服编码器直连</span>
             </div>
             <div class="dyno-pillar">
               <strong>3.3 Ω 制动卸能</strong>
@@ -160,74 +170,19 @@
       </div>
     </section>
 
-    <!-- Chapter 3: Native Simulink XCP V1.7 External Mode -->
-    <section class="section section-line" id="simulink">
-      <div class="container">
-        <div class="section-header left reveal">
-          <div>
-            <p class="kicker">MATLAB / SIMULINK XCP V1.7</p>
-            <h2 class="heading">一个 SLX 模型，<br>从仿真直通实机对拖。</h2>
-          </div>
-          <a class="btn btn-glass" href="https://github.com/a233a2/CMFOC_XCP_Simulink" target="_blank" rel="noopener">
-            访问 CMFOC_XCP_Simulink 仓库 ↗
-          </a>
-        </div>
-
-        <div class="reveal">
-          <div class="pill-tabs" role="tablist" aria-label="Simulink XCP 实测视图">
-            <button class="pill-tab active" type="button" data-xcp="abz1k">6 Mbaud · 1 kHz 相电流</button>
-            <button class="pill-tab" type="button" data-xcp="dyno1200">1200 rpm / 2 A 对拖</button>
-            <button class="pill-tab" type="button" data-xcp="panel">单 SLX 外部模式面板</button>
-            <button class="pill-tab" type="button" data-xcp="foc">双环 FOC 底层框图</button>
-            <button class="pill-tab" type="button" data-xcp="smo1k">SMO 无感 1 kHz 实测</button>
-          </div>
-        </div>
-
-        <div class="split-stage reveal">
-          <div class="media-stage light">
-            <img id="xcp-img" src="assets/xcp-abz-1khz.webp" alt="Simulink XCP 6 Mbaud 1000 Hz A 相电流波形实测" loading="lazy">
-            <span class="zoom-chip">⤢ 点击放大波形</span>
-          </div>
-
-          <div class="side-panel">
-            <div>
-              <h3 id="xcp-title">6 Mbaud · 1000 Hz 实测相电流，采样密度翻倍</h3>
-              <p class="side-desc" id="xcp-desc">V1.7 升级至 CH343 6 Mbaud 与 192 MHz 主频，26 路监控通道按 1 kHz 实时上传，60 Hz 电周期内捕捉 16.7 点清晰正弦电流。</p>
-            </div>
-
-            <div class="key-points">
-              <div class="key-point">
-                <strong>单 SLX 贯通离线仿真与真机在环</strong>
-                <span>直接修改 Clarke / Park / 速度 PI / 电流 PI / SVPWM 即刻下板。</span>
-              </div>
-              <div class="key-point">
-                <strong>20 kHz 双环全自动代码生成</strong>
-                <span>M1 速度闭环 + M2 制动转矩双路同步生成，零手写胶水代码。</span>
-              </div>
-              <div class="key-point">
-                <strong>ABZ 有感 &amp; SMO 无感双主线开源</strong>
-                <span>附完整部署教程与 1200 rpm 2 A 阶梯对拖复测数据。</span>
-              </div>
-            </div>
-
-            <a class="btn btn-primary" href="https://github.com/a233a2/CMFOC_XCP_Simulink/releases" target="_blank" rel="noopener">
-              下载 XCP V1.7 模型与固件 ↗
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Chapter 4: CMFOC_Prog v1.4.0 Flagship Firmware + Studio + Wireless -->
+    <!-- 01: CMFOC_Prog v1.4.0 & CMFOC Studio (Primary Firmware Highlight) -->
     <section class="section section-line" id="studio">
       <div class="container">
         <div class="section-header left reveal">
           <div>
-            <p class="kicker em">CMFOC_PROG v1.4.0 &amp; STUDIO</p>
-            <h2 class="heading">全功能桌面 Studio，<br>插上 Wi-Fi 手机也能无线调机。</h2>
+            <div class="chapter-badge">
+              <span class="chapter-num">01</span>
+              <p class="kicker em">CMFOC_PROG v1.4.0 &amp; STUDIO</p>
+            </div>
+            <h2 class="heading">全功能旗舰上位机与固件，<br>到手即用的桌面级电驱实验室。</h2>
           </div>
-          <a class="btn btn-glass" href="https://github.com/a233a2/CMFOC_Prog/releases" target="_blank" rel="noopener">
-            下载 CMFOC Studio &amp; 固件 ↗
+          <a class="btn btn-repo-prog" href="https://github.com/a233a2/CMFOC_Prog" target="_blank" rel="noopener">
+            访问 CMFOC_Prog 固件库 ↗
           </a>
         </div>
 
@@ -250,64 +205,139 @@
           </div>
         </div>
 
-        <div class="bento-4 reveal">
+        <div class="bento-6 reveal">
           <article class="bento-card">
-            <span class="bento-ver am">v1.4.0 NEW</span>
-            <h3>225 W 高功率满血模式</h3>
-            <p>解锁 7 A 相电流、225 W 净功率与实时瓦特监测，内置 80→93 °C 平滑热折返与三重安全确认。</p>
+            <span class="bento-ver am">v1.4.0 高功率</span>
+            <h3>225 W 满血模式 &amp; 热折返</h3>
+            <p>一键解锁 7 A 相电流与 225 W 净功率，HUD 实时显示单轴/净电功率，内置 80→93 °C 平滑热折返与安全确认。</p>
           </article>
 
           <article class="bento-card">
-            <span class="bento-ver">v1.3.0</span>
-            <h3>GPU 60 FPS 与 1 kHz 示波</h3>
-            <p>4× MSAA 硬件加速光晕表盘、65 秒零断层 1000 Hz 录波、7 组模块化调参卡与三补偿总控。</p>
+            <span class="bento-ver">全维度在线调参</span>
+            <h3>7 组调参卡 + 一键自辨识</h3>
+            <p>在线调节 10–30 kHz PWM、100–1500 ns 死区、有感/无感 SMO 混跑，支持 360° 抗偏心极对数与 Rs/Ls/Flux 自动辨识。</p>
           </article>
 
           <article class="bento-card">
-            <span class="bento-ver em">v1.2.0</span>
-            <h3>200 MHz 在线调频调死区</h3>
-            <p>无需重编译，实时调节 10–30 kHz 载波与 100–1500 ns 硬件死区，20 kHz ISR 低至 8.9 µs。</p>
+            <span class="bento-ver em">三大精密补偿</span>
+            <h3>抗齿槽 · 摩擦 · 死区总控</h3>
+            <p>256 点双向 ILC 抗齿槽（误差降 83.6%）、10 点摩擦前馈、锁转子死区+相电阻补偿，Bank 1 掉电永久保存。</p>
           </article>
 
           <article class="bento-card">
-            <span class="bento-ver">v1.1.0 + Wi-Fi</span>
-            <h3>一键电机辨识 + 无线调机</h3>
-            <p>360° 抗偏心极对数与 Rs/Ls/Flux 全自动辨识；支持 ESP32-C3 Wi-Fi 手机浏览器离线调参。</p>
+            <span class="bento-ver">CAN 2.0 &amp; MIT</span>
+            <h3>1 Mbps 总线 &amp; 250 Hz 力反馈</h3>
+            <p>原生兼容 11-bit MIT 阻抗帧与结构化查询指令，内置 250 Hz 虚拟耦合轴双边力反馈随动，抖动低至 0.07 rad/s。</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-ver em">1 kHz 零断层示波</span>
+            <h3>GPU 60 FPS 表盘 + 带宽分析</h3>
+            <p>4× MSAA 硬件加速旋转表盘、65 秒 CSV 录波、20 kHz 电流环阶跃响应与 FFT 频谱分析，1.5 Mbps 零丢帧。</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-ver am">Wi-Fi 无线桥</span>
+            <h3>ESP32-C3 手机离线调机</h3>
+            <p>插上无线扩展板直连热点，手机浏览器即可实时示波、一键电机自辨识、点动测试与全局急停，摆脱线缆束缚。</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 5: RIGOL Oscilloscope & Bench Proof -->
-    <section class="section section-line" id="proof">
+    <!-- 02: Native Simulink XCP V1.7 (Research & Algorithm Verification Powerhouse) -->
+    <section class="section section-line" id="simulink">
       <div class="container">
-        <div class="section-header reveal">
-          <p class="kicker am">OSCILLOSCOPE &amp; BENCH PROOF</p>
-          <h2 class="heading">经得起 625 MSa/s 示波器放大检视。</h2>
-          <p class="lead">从纳秒级 MOSFET 栅极死区到 1 RPM 超低速抗齿槽与 9,732 rpm 高速热应力，全部真机实测留档。</p>
+        <div class="section-header left reveal">
+          <div>
+            <div class="chapter-badge">
+              <span class="chapter-num am">02</span>
+              <p class="kicker am">SIMULINK XCP V1.7 · 科研算法验证利器</p>
+            </div>
+            <h2 class="heading">科研利器：一个 SLX 模型，<br>极速验证你的控制算法。</h2>
+          </div>
+          <a class="btn btn-repo-xcp" href="https://github.com/a233a2/CMFOC_XCP_Simulink" target="_blank" rel="noopener">
+            访问 CMFOC_XCP_Simulink 仓库 ↗
+          </a>
         </div>
 
-        <div style="text-align:center;" class="reveal">
-          <div class="pill-tabs" role="tablist" aria-label="示波器与台架实测切换">
-            <button class="pill-tab active" type="button" data-proof="rigol-dt">RIGOL 150 ns 死区</button>
-            <button class="pill-tab" type="button" data-proof="rigol-vgs">RIGOL 高侧浮地 Vgs</button>
-            <button class="pill-tab" type="button" data-proof="rigol-pwm">RIGOL 20 kHz PWM</button>
-            <button class="pill-tab" type="button" data-proof="anticog">1–30 RPM 抗齿槽</button>
-            <button class="pill-tab" type="button" data-proof="thermal">9,732 rpm &amp; 热应力</button>
-            <button class="pill-tab" type="button" data-proof="timing">采样时序 7× 降噪</button>
+        <div class="reveal">
+          <div class="pill-tabs" role="tablist" aria-label="Simulink XCP 实测视图">
+            <button class="pill-tab active" type="button" data-xcp="abz1k">6 Mbaud · 1 kHz 相电流</button>
+            <button class="pill-tab" type="button" data-xcp="dyno1200">1200 rpm / 2 A 对拖</button>
+            <button class="pill-tab" type="button" data-xcp="panel">单 SLX 外部模式面板</button>
+            <button class="pill-tab" type="button" data-xcp="foc">双环 FOC 底层框图</button>
+            <button class="pill-tab" type="button" data-xcp="smo1k">SMO 无感 1 kHz 实测</button>
           </div>
         </div>
 
         <div class="split-stage reveal">
-          <div class="media-stage" id="proof-stage">
-            <img id="proof-img" src="assets/rigol-deadtime-150ns.webp" alt="RIGOL DHO804D 150 ns 硬件死区实测波形" loading="lazy">
-            <span class="zoom-chip">⤢ 放大检视波形</span>
+          <div class="media-stage light">
+            <img id="xcp-img" src="assets/xcp-abz-1khz.webp" alt="Simulink XCP 6 Mbaud 1000 Hz A 相电流波形实测" loading="lazy">
+            <span class="zoom-chip">⤢ 点击放大波形</span>
           </div>
 
           <div class="side-panel">
             <div>
-              <h3 id="proof-title">RIGOL 实测 · 150 ns 精准死区零共通</h3>
-              <p class="side-desc" id="proof-desc">625 MSa/s 抓取下管关断至上管开通瞬态，上升时间仅 10.0 ns，死区窗口干净清晰，杜绝上下桥臂直通风险。</p>
+              <h3 id="xcp-title">6 Mbaud · 1000 Hz 真机采波，算法效果立等可见</h3>
+              <p class="side-desc" id="xcp-desc">V1.7 升级 6 Mbaud 串口与 192 MHz 主频，26 路观测量按 1 kHz 实时回传 Simulink，仿真调通的算法直接上板实测对比。</p>
+            </div>
+
+            <div class="key-points">
+              <div class="key-point">
+                <strong>免啃底层外设，专注论文与控制算法</strong>
+                <span>在 Simulink 里直接替换观测器、ADRC、滑模或电流环，一键生成 20 kHz C 代码下板。</span>
+              </div>
+              <div class="key-point">
+                <strong>仿真—实机同一 SLX，在线调参秒级对比</strong>
+                <span>离线仿真与 XCP 外部模式同屏无缝切换，运行中实时改增益、给加载、录真机数据。</span>
+              </div>
+              <div class="key-point">
+                <strong>双伺服对拖 + 有感/无感双主线开源</strong>
+                <span>单板即具备可编程主动负载，极大幅度缩短高校科研与电驱算法验证周期。</span>
+              </div>
+            </div>
+
+            <a class="btn btn-primary" href="https://github.com/a233a2/CMFOC_XCP_Simulink/releases" target="_blank" rel="noopener">
+              下载 XCP V1.7 科研工程 ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Bench Validation: High-Power Thermal, Load, RIGOL Oscilloscope & Precision -->
+    <section class="section section-line" id="proof">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="kicker">HIGH-POWER THERMAL · OSCILLOSCOPE · FULL BENCH PROOF</p>
+          <h2 class="heading">高功率温升、带载与 625 MSa/s 示波器全实证。</h2>
+          <p class="lead">从满额相电流温升拷机、带桨加载保护，到纳秒级栅极死区与 1 RPM 迭代抗齿槽，每一项性能均有实测留档。</p>
+        </div>
+
+        <div style="text-align:center;" class="reveal">
+          <div class="pill-tabs pill-tabs-grid" role="tablist" aria-label="全部台架与示波器实测切换">
+            <button class="pill-tab active" type="button" data-proof="thermal">高功率温升 &amp; 9,732 rpm</button>
+            <button class="pill-tab" type="button" data-proof="prop">16.1 W 带桨 &amp; 硬件 BKIN</button>
+            <button class="pill-tab" type="button" data-proof="rigol-dt">RIGOL 150 ns 死区</button>
+            <button class="pill-tab" type="button" data-proof="rigol-vgs">RIGOL 高侧浮地 Vgs</button>
+            <button class="pill-tab" type="button" data-proof="rigol-pwm">RIGOL 20 kHz PWM</button>
+            <button class="pill-tab" type="button" data-proof="anticog">1–30 RPM 迭代抗齿槽</button>
+            <button class="pill-tab" type="button" data-proof="timing">20 kHz 采样 7× 降噪</button>
+            <button class="pill-tab" type="button" data-proof="noise">4.0 mA 底噪自检</button>
+          </div>
+        </div>
+
+        <div class="split-stage reveal">
+          <div class="media-stage light" id="proof-stage">
+            <img id="proof-img" src="assets/bench-highpower-thermal.webp" alt="24 V 高速无感扫频与满额 4.5 A 相电流热应力温升实测" loading="lazy">
+            <span class="zoom-chip">⤢ 放大检视曲线</span>
+          </div>
+
+          <div class="side-panel">
+            <div>
+              <h3 id="proof-title">高功率热应力拷机 · 4.5 A 持续 14 秒温升仅 +2.1 °C</h3>
+              <p class="side-desc" id="proof-desc">5,000 rpm 下注入 4.5 A 连续 / 4.95 A 峰值相电流满额拷机 31.9 s 零故障，功率区 NTC 仅从 25.2 °C 升至 27.3 °C；高速无感同步突破 9,732 rpm。</p>
             </div>
 
             <div class="big-metrics" id="proof-metrics">
@@ -320,29 +350,29 @@
       </div>
     </section>
 
-    <!-- Chapter 6: Hardware Craftsmanship, Pinout & Expansion -->
+    <!-- Hardware Craftsmanship, Pinout & 3-Gen Evolution Heritage -->
     <section class="section section-line" id="hardware">
       <div class="container">
         <div class="section-header reveal">
-          <p class="kicker">HARDWARE &amp; PINOUT</p>
+          <p class="kicker em">HARDWARE ARCHITECTURE &amp; PINOUT</p>
           <h2 class="heading">六层沉金工艺，全链路纯硬件守护。</h2>
-          <p class="lead">切换查看完整引脚手册、正反实物微距与专属散热外壳爆炸结构，点击即可无损放大读脚序。</p>
+          <p class="lead">浏览 CMFOC 3.1 正背面完整引脚定义、正反实拍工艺与专属散热外壳结构，点击任意图纸可 200% 无损缩放。</p>
         </div>
 
         <div style="text-align:center;" class="reveal">
           <div class="pill-tabs" role="tablist" aria-label="硬件图集切换">
-            <button class="pill-tab active" type="button" data-hw="pin-front">3.1 正面引脚图</button>
-            <button class="pill-tab" type="button" data-hw="pin-back">3.1 背面镜像引脚</button>
+            <button class="pill-tab active" type="button" data-hw="pin-front">正面引脚产品图</button>
+            <button class="pill-tab" type="button" data-hw="pin-back">背面镜像引脚图</button>
             <button class="pill-tab" type="button" data-hw="real-front">实拍 PCB 正面</button>
             <button class="pill-tab" type="button" data-hw="real-back">实拍 PCB 背面</button>
-            <button class="pill-tab" type="button" data-hw="enclosure-31">3.1 外壳爆炸图</button>
+            <button class="pill-tab" type="button" data-hw="enclosure-31">专属外壳爆炸图</button>
             <button class="pill-tab" type="button" data-hw="enclosure-r01">散热外壳装配</button>
           </div>
         </div>
 
         <div class="media-stage reveal" id="hw-stage" style="min-height: 480px;">
           <img id="hw-img" src="assets/cmfoc31-pinout-front-pro.webp" alt="CMFOC 3.1 正面引脚产品图" loading="lazy">
-          <span class="zoom-chip" id="hw-caption">⤢ CMFOC 3.1 正面引脚图 · 点击 200% 缩放</span>
+          <span class="zoom-chip" id="hw-caption">⤢ CMFOC 3.1 正面引脚产品图 · 点击 200% 缩放</span>
         </div>
 
         <div class="hw-strip reveal" aria-label="六重硬件规格">
@@ -372,10 +402,24 @@
           </div>
         </div>
 
-        <!-- Progressive Disclosure: Full Comparison Table & CLI Quickstart -->
+        <!-- Minimal 3-Generation Iteration Heritage Strip -->
+        <div class="heritage-strip reveal">
+          <div class="heritage-title">
+            <strong>三代自研沉淀</strong>由 3.0 控驱一体平台进一步迭代至 CMFOC 3.1，前两代探索历程可参阅历史博文：
+          </div>
+          <div class="heritage-nodes">
+            <a class="heritage-link" href="https://a233a2.github.io/p/cm_foc%E9%A9%B1%E5%8A%A8%E5%99%A8/" target="_blank" rel="noopener">CM_FOC 1.0 ↗</a>
+            <span class="heritage-sep">→</span>
+            <a class="heritage-link" href="https://a233a2.github.io/p/cm_foc%E9%A9%B1%E5%8A%A8%E5%99%A8v2.0/" target="_blank" rel="noopener">CM_FOC 2.0 ↗</a>
+            <span class="heritage-sep">→</span>
+            <span class="heritage-now">CMFOC 3.1 · 成熟量产版</span>
+          </div>
+        </div>
+
+        <!-- Expandable CMFOC 3.1 Full Spec & Quickstart CLI -->
         <details class="specs-drawer reveal">
           <summary>
-            <span>展开查看 CMFOC 3.0 / 3.1 完整硬件参数对照 &amp; 一键开发命令</span>
+            <span>展开查看 CMFOC 3.1 完整硬件规格清单 &amp; 极速上手命令</span>
             <span class="arrow">SPEC + CLI ▾</span>
           </summary>
           <div class="drawer-body">
@@ -383,36 +427,34 @@
               <table class="spec-table">
                 <thead>
                   <tr>
-                    <th>项目</th>
-                    <th>CMFOC 3.0 (Rev A.5)</th>
-                    <th class="hi">CMFOC 3.1 (旗舰现售版)</th>
+                    <th>子系统</th>
+                    <th>CMFOC 3.1 核心配置与指标</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td>主控芯片</td>
-                    <td>GD32F527RMT7 · 200 MHz (v1.2+)</td>
-                    <td>GD32F527RMT7 · 200 MHz HXTAL · 512 KB RAM</td>
+                    <td>GD32F527RMT7 (ARM Cortex-M33 + FPU, 200 MHz HXTAL, 512 KB RAM, Bank 0/1 物理隔离)</td>
                   </tr>
                   <tr>
                     <td>PCB 工艺与尺寸</td>
-                    <td>4 层绿油板 · AGND/PGND 单点汇合</td>
-                    <td>6 层独立参考地沉金绿油板 · 95.0 × 60.2 mm · 背面 6× UVW 加锡开窗</td>
+                    <td>6 层独立参考地沉金绿油板 · 95.0 × 60.2 mm · 背面 6× UVW 阻焊开窗加锡区</td>
                   </tr>
                   <tr>
-                    <td>编码器矩阵</td>
-                    <td>双路 I2C (AS5600) + 双路 SPI0</td>
-                    <td>新增双路 32-bit 硬件 ABZ (5 V 供 / 3.3 V 入) + 双 I2C + 双 SPI0</td>
+                    <td>双路功率级与供电</td>
+                    <td>12–24 V DC (整板 10 A MAX) · 2× TI DRV8300 + 12× DOD2606 (60 V / 68 A) · 3×470 µF / 50 V 电容阵 · v1.4 高功率 7 A / 225 W</td>
                   </tr>
                   <tr>
-                    <td>功率与保护</td>
-                    <td>12–24 V · 4 A 连续 / 5 A 峰值 · 30 V OVP</td>
-                    <td>12–24 V (10 A MAX) · v1.4 高功率 7 A / 225 W · 6.47 A OCP + 28.5 V 再生制动</td>
+                    <td>编码器与通信矩阵</td>
+                    <td>双路 32-bit 硬件 ABZ (5 V 供 / 3.3 V 入，适配伺服电机) + 双 I2C + 双 SPI0 + CAN FD (1 Mbps) + UART (1.5 / 6 Mbaud)</td>
                   </tr>
                   <tr>
-                    <td>扩展生态</td>
-                    <td>CAN FD + 1.5 Mbps UART + EIDE 4.1</td>
-                    <td>新增 Kinco DE-15 ABZ 转接板 + ESP32-C3 Wi-Fi 无线调试板 + Simulink XCP V1.7</td>
+                    <td>纯硬件保护链路</td>
+                    <td>双 PMOS 防反接 + 10 A 保险丝 + SMBJ26A TVS + 6.47 A 硬件母线过流 + 30 V 硬件过压锁存 BKIN + 28.5 V / 3.3 Ω 再生制动 + 双 NTC 测温</td>
+                  </tr>
+                  <tr>
+                    <td>官方扩展生态</td>
+                    <td>双路 DE-15 ABZ 差分转接板 · ESP32-C3 Wi-Fi 无线调试板 · 散热开槽外壳 · EIDE 4.1 工程 · Simulink XCP V1.7</td>
                   </tr>
                 </tbody>
               </table>
@@ -434,14 +476,14 @@
       </div>
     </section>
 
-    <!-- Chapter 7: Guarantees & Conversion CTA -->
+    <!-- Trust Guarantees & High-Desire Conversion CTA -->
     <section class="section section-line" id="order">
       <div class="container">
         <div class="trust-grid reveal">
           <div class="trust-card">
             <div class="trust-num">01 / SUPPORT</div>
             <h3>作者一对一技术支持</h3>
-            <p>接线、电机适配、调参与 Simulink XCP 部署全程答疑。</p>
+            <p>接线、伺服适配、调参与 Simulink XCP 部署全程答疑。</p>
           </div>
           <div class="trust-card">
             <div class="trust-num">02 / MANUAL</div>
@@ -450,8 +492,8 @@
           </div>
           <div class="trust-card">
             <div class="trust-num">03 / OPEN ECOSYSTEM</div>
-            <h3>双生态持续开源</h3>
-            <p>CMFOC_Prog v1.4、Wi-Fi 无线桥与 Simulink XCP 持续迭代。</p>
+            <h3>双仓库持续开源</h3>
+            <p>CMFOC_Prog v1.4、Wi-Fi 无线桥与 Simulink XCP 持续更新。</p>
           </div>
           <div class="trust-card">
             <div class="trust-num">04 / QC TESTED</div>
@@ -463,11 +505,11 @@
         <div class="buy-banner reveal">
           <div>
             <p class="kicker em">READY FOR YOUR LAB OR ROBOT</p>
-            <h2>把双轴高精度 FOC 与对拖台，<br>一次性带回你的实验桌。</h2>
-            <p>适合高校科研课题、机器人关节开发、双边力反馈与无感高速电驱。欢迎邮件说明电机型号与应用场景，支持成套硬件与定制适配。</p>
+            <h2>把双轴高精度 FOC 与科研对拖台，<br>一次性带回你的实验桌。</h2>
+            <p>适合高校控制算法科研、机器人关节开发、双边力反馈与无感高速电驱。欢迎邮件说明电机型号与应用场景，支持成套硬件与定制适配。</p>
             <div class="buy-links">
-              <a class="btn btn-glass" href="https://github.com/a233a2/CMFOC_Prog" target="_blank" rel="noopener">CMFOC_Prog 固件库 ↗</a>
-              <a class="btn btn-glass" href="https://github.com/a233a2/CMFOC_XCP_Simulink" target="_blank" rel="noopener">Simulink XCP 仓库 ↗</a>
+              <a class="btn btn-repo-prog" href="https://github.com/a233a2/CMFOC_Prog" target="_blank" rel="noopener">Prog 固件与 Studio ↗</a>
+              <a class="btn btn-repo-xcp" href="https://github.com/a233a2/CMFOC_XCP_Simulink" target="_blank" rel="noopener">Simulink XCP 仓库 ↗</a>
             </div>
           </div>
 

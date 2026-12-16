@@ -1,34 +1,140 @@
-/* CMFOC 3.1 Flagship Showcase v2.0 — Interactive Switchers, Zoom Lightbox & Clipboard */
+/* CMFOC 3.1 Flagship Showcase v2.1 — Dynamic 3-Phase FOC Canvas, Switchers & Zoom Lightbox */
 
 (() => {
   "use strict";
+
+  /* ---------------- 0. Living 3-Phase FOC Harmonic Wave Field Canvas ---------------- */
+  const canvas = document.getElementById("bg-field");
+  if (canvas && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const ctx = canvas.getContext("2d");
+    let w = 0;
+    let h = 0;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let mouseX = 0.5;
+    let mouseY = 0.5;
+    let scrollY = 0;
+    let rafId = 0;
+
+    function resize() {
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener("resize", resize, { passive: true });
+    window.addEventListener(
+      "mousemove",
+      (e) => {
+        mouseX = e.clientX / Math.max(w, 1);
+        mouseY = e.clientY / Math.max(h, 1);
+      },
+      { passive: true }
+    );
+    window.addEventListener(
+      "scroll",
+      () => {
+        scrollY = window.scrollY || 0;
+      },
+      { passive: true }
+    );
+    resize();
+
+    // Subtle luminous floating particles representing rotor flux nodes
+    const particles = Array.from({ length: 28 }, (_, i) => ({
+      x: ((i * 73) % 100) / 100,
+      y: ((i * 41 + 17) % 100) / 100,
+      r: 1.2 + (i % 3) * 0.65,
+      vx: ((i % 2 === 0 ? 1 : -1) * (0.00004 + (i % 5) * 0.000012)),
+      vy: (-0.00003 - (i % 4) * 0.00001),
+      color: i % 3 === 0 ? "56, 189, 248" : i % 3 === 1 ? "52, 211, 153" : "245, 158, 11",
+    }));
+
+    const phases = [
+      { offset: 0, color: "rgba(56, 189, 248, 0.16)", glow: "rgba(56, 189, 248, 0.05)", amp: 44, yFrac: 0.34 },
+      { offset: (2 * Math.PI) / 3, color: "rgba(52, 211, 153, 0.14)", glow: "rgba(52, 211, 153, 0.04)", amp: 38, yFrac: 0.54 },
+      { offset: (4 * Math.PI) / 3, color: "rgba(245, 158, 11, 0.11)", glow: "rgba(245, 158, 11, 0.03)", amp: 34, yFrac: 0.74 },
+    ];
+
+    function render(now) {
+      if (document.hidden) {
+        rafId = requestAnimationFrame(render);
+        return;
+      }
+      ctx.clearRect(0, 0, w, h);
+      const t = now * 0.00055 + scrollY * 0.0009;
+      const mx = (mouseX - 0.5) * 28;
+      const my = (mouseY - 0.5) * 22;
+
+      // Draw 3 gently flowing 120-deg phase-shifted FOC sine curves
+      for (const p of phases) {
+        const baseY = h * p.yFrac + my * 0.45;
+        ctx.beginPath();
+        const step = Math.max(18, Math.floor(w / 72));
+        for (let x = 0; x <= w + step; x += step) {
+          const nx = x / Math.max(w, 1);
+          const wave =
+            Math.sin(nx * Math.PI * 2.4 + t + p.offset) * p.amp +
+            Math.sin(nx * Math.PI * 5.2 - t * 0.7 + p.offset) * (p.amp * 0.24);
+          const y = baseY + wave;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        // Soft halo duplicate
+        ctx.strokeStyle = p.glow;
+        ctx.lineWidth = 8;
+        ctx.stroke();
+      }
+
+      // Draw drifting flux particles
+      for (const pt of particles) {
+        pt.x = (pt.x + pt.vx + 1) % 1;
+        pt.y = (pt.y + pt.vy + 1) % 1;
+        const px = pt.x * w + mx * 0.35;
+        const py = pt.y * h + my * 0.35;
+        ctx.beginPath();
+        ctx.arc(px, py, pt.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${pt.color}, 0.34)`;
+        ctx.fill();
+      }
+
+      rafId = requestAnimationFrame(render);
+    }
+
+    rafId = requestAnimationFrame(render);
+  }
 
   /* ---------------- 1. Simulink XCP V1.7 Switcher ---------------- */
   const XCP_VIEWS = {
     abz1k: {
       src: "assets/xcp-abz-1khz.webp",
-      title: "6 Mbaud · 1000 Hz 实测相电流，采样密度翻倍",
-      desc: "V1.7 升级至 CH343 6 Mbaud 与 192 MHz 主频，26 路监控通道按 1 kHz 实时上传，60 Hz 电周期内捕捉 16.7 点清晰正弦电流。",
+      title: "6 Mbaud · 1000 Hz 真机采波，算法效果立等可见",
+      desc: "V1.7 升级 6 Mbaud 串口与 192 MHz 主频，26 路观测量按 1 kHz 实时回传 Simulink，仿真调通的算法直接上板实测对比。",
     },
     dyno1200: {
       src: "assets/xcp-dyno-1200rpm.webp",
-      title: "1200 rpm · M2 分级 1 A / 2 A 主动对拖实测",
-      desc: "双台 Kinco 200 W 刚性联轴对拖：2 A 制动档下稳态 1200.01 rpm，瞬态加载跌落 1184.48 rpm 即刻拉回，卸载平稳收敛。",
+      title: "1200 rpm · M2 分级 1 A / 2 A 双伺服主动对拖",
+      desc: "双台 200 W 工业伺服刚性联轴对拖：2 A 制动档稳态 1200.01 rpm，瞬态加载跌落 1184.48 rpm 即刻拉回，抗扰验证一目了然。",
     },
     panel: {
       src: "assets/xcp-panel.webp",
-      title: "单 SLX 外部模式控制面板（一屏切换仿真与真机）",
-      desc: "打开 CM31_M1_XCP.slx 即可在离线仿真、虚拟对象与实机对拖之间一键切换，实时回读转速、ABZ 计数、dq 电流与母线电压。",
+      title: "单 SLX 外部模式面板 · 仿真与真机一屏切换",
+      desc: "打开 CM31_M1_XCP.slx 即可在离线仿真、虚拟对象与实机对拖间一键切换，实时回读转速、ABZ 计数、dq 电流与母线电压。",
     },
     foc: {
       src: "assets/xcp-foc-model.webp",
-      title: "模型底层 20 kHz 双环 FOC 架构（所见即所烧）",
-      desc: "清晰的 Clarke → Park → 速度/电流双 PI → 逆 Park → SVPWM 分层中文注释框图，修改算法后一键生成双轴 C 代码。",
+      title: "模型底层 20 kHz 双环 FOC 框图（所改即所烧）",
+      desc: "清晰分层的 Clarke → Park → 速度/电流双 PI → 逆 Park → SVPWM 中文框图，直接替换为你的论文算法即可自动生成 C 代码。",
     },
     smo1k: {
       src: "assets/xcp-smo-1khz.webp",
       title: "SMO 无感控制独立主线 · 6 Mbaud 1000 Hz 实测",
-      desc: "同步提供 M1 强拖启动与 SMO 无感例程，实测 1200 rpm / 2 A 对拖负载下 1 kHz 实测相电流干净光滑。",
+      desc: "同步提供 M1 强拖启动与 SMO 无感例程，1200 rpm / 2 A 对拖负载下 1 kHz 实测相电流干净光滑，方便无感观测器对比。",
     },
   };
 
@@ -53,8 +159,30 @@
     b.addEventListener("click", () => setXcp(b.getAttribute("data-xcp")));
   });
 
-  /* ---------------- 2. RIGOL Oscilloscope & Bench Proof ---------------- */
+  /* ---------------- 2. High-Power Thermal, Bench & RIGOL Oscilloscope Proof ---------------- */
   const PROOF_VIEWS = {
+    thermal: {
+      src: "assets/bench-highpower-thermal.webp",
+      light: true,
+      title: "高功率热应力拷机 · 4.5 A 持续 14 秒温升仅 +2.1 °C",
+      desc: "5,000 rpm 下注入 4.5 A 连续 / 4.95 A 峰值相电流满额拷机 31.9 s 零故障，功率区 NTC 仅从 25.2 °C 升至 27.3 °C；高速无感同步突破 9,732 rpm。",
+      metrics: [
+        { k: "4.5 A 持续 14 s 温升", v: "+2.1 °C", cls: "em" },
+        { k: "24 V 无感最高转速", v: "9,732 rpm", cls: "" },
+        { k: "瞬时峰值相电流", v: "4.95 A", cls: "am" },
+      ],
+    },
+    prop: {
+      src: "assets/bench-prop-bkin.webp",
+      light: true,
+      title: "24 V 带桨 16.13 W 持续加载 & 硬件 BKIN 精密保护",
+      desc: "3,550 rpm 持续输出 16.13 W 拷机 8 s 功率区仅升 +0.3 °C；硬件母线 OCP 比较器直连 BKIN 微秒级锁存，两轮门限复现精度 0.09% (4 mA)。",
+      metrics: [
+        { k: "带桨拷机 8 s 温升", v: "+0.3 °C", cls: "em" },
+        { k: "硬件 BKIN 复现精度", v: "4 mA (0.09%)", cls: "am" },
+        { k: "编码器独立校验读数", v: "135,474 零错", cls: "" },
+      ],
+    },
     "rigol-dt": {
       src: "assets/rigol-deadtime-150ns.webp",
       light: false,
@@ -91,23 +219,12 @@
     anticog: {
       src: "assets/bench-anticogging.webp",
       light: true,
-      title: "1–30 RPM 超低速 · 256 点 ILC 抗齿槽实测",
+      title: "1–30 RPM 超低速 · 256 点 ILC 迭代抗齿槽",
       desc: "双路 180° 错相独立闭环 + 二轮迭代学习（ILC）齿槽转矩前馈，Bank 1 掉电保存，1 RPM 位置线性度逼近 12 位编码器物理极限。",
       metrics: [
         { k: "3 RPM 位置误差降幅", v: "-83.6%", cls: "em" },
         { k: "10 RPM 转速波动降幅", v: "-70.8%", cls: "" },
         { k: "1 RPM 线性度 RMS", v: "0.11°", cls: "am" },
-      ],
-    },
-    thermal: {
-      src: "assets/bench-highpower-thermal.webp",
-      light: true,
-      title: "24 V 高速 9,732 rpm 与 4.5 A 满额热应力",
-      desc: "参考电流前馈解耦突破近万转无感闭环；5,000 rpm 下持续注入 4.5 A / 4.95 A 峰值相电流 14 秒，功率区温升仅 +2.1 °C。",
-      metrics: [
-        { k: "24 V 无感追踪转速", v: "9,732 rpm", cls: "" },
-        { k: "4.5 A 持续 14 s 温升", v: "+2.1 °C", cls: "em" },
-        { k: "瞬时峰值相电流", v: "4.95 A", cls: "am" },
       ],
     },
     timing: {
@@ -117,8 +234,19 @@
       desc: "双 ADC 同步采样对齐低侧导通静默窗口中心 + 前后半周期平均电压重构，Id/Iq 纹波由 400+ mA 断崖式压降至 50 mA RMS。",
       metrics: [
         { k: "Id / Iq 纹波抑制", v: "7× 降噪", cls: "em" },
-        { k: "桥关断零电流底噪", v: "4.0 mA", cls: "" },
         { k: "电流环阶跃带宽", v: "231 Hz", cls: "am" },
+        { k: "采样对齐窗口", v: "PWM 顶点 -1 µs", cls: "" },
+      ],
+    },
+    noise: {
+      src: "assets/bench-current-noise.webp",
+      light: true,
+      title: "4.0–4.5 mA RMS 采样底噪 & 6 矢量静态自检",
+      desc: "开尔文差分取样线配合 AGND/PGND 分区单点汇合 Layout，四通道零电流底噪仅 4.0–4.5 mA RMS，6 方向静态矢量激励秒级定位通道状态。",
+      metrics: [
+        { k: "四通道零电流底噪", v: "4.0 mA RMS", cls: "em" },
+        { k: "有效线性采样量程", v: "±7.75 A", cls: "" },
+        { k: "第三相电流重建", v: "KCL 实时合成", cls: "am" },
       ],
     },
   };
@@ -129,7 +257,7 @@
   const proofDesc = document.getElementById("proof-desc");
   const proofMetrics = document.getElementById("proof-metrics");
   const proofZoomBtn = document.getElementById("proof-zoom-btn");
-  let curProof = "rigol-dt";
+  let curProof = "thermal";
 
   function setProof(key) {
     const d = PROOF_VIEWS[key];
@@ -150,7 +278,7 @@
   document.querySelectorAll("[data-proof]").forEach((b) => {
     b.addEventListener("click", () => setProof(b.getAttribute("data-proof")));
   });
-  setProof("rigol-dt");
+  setProof("thermal");
 
   /* ---------------- 3. Hardware Gallery Switcher ---------------- */
   const HW_VIEWS = {
@@ -188,7 +316,7 @@
       src: "assets/cmfoc-enclosure-exploded.webp",
       light: true,
       caption: "⤢ 散热开槽外壳整机装配爆炸渲染",
-      title: "CMFOC 3 配套散热外壳整机装配爆炸图",
+      title: "CMFOC 配套散热外壳整机装配爆炸图",
     },
   };
 
